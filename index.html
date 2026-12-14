@@ -173,7 +173,7 @@ function showBE(){G.forEach(g=>{const a=num(val(g.id,0)),b=num(val(g.id,1));
   const ci=CI(),mi=MI();$('#t-v').textContent=ci.form;
   $('#personRow').style.display='';$('#zoneRow').style.display=mi.head?'none':'';$('#ampRow').style.display=mi.pao?'none':'';
   document.querySelectorAll('.rst').forEach(a=>a.style.display=S.touched[a.dataset.rst]?'':'none');
-  const V=num(val('v',0)),E=num(val('el',0));if(V!=null&&E!=null){const n=E-V+1,bad=n>ci.lim;$('#be-el').innerHTML=($('#be-el').textContent?esc($('#be-el').textContent)+'<br>':'')+`<span style="color:${bad?'#d22':'inherit'}">วันที่ ${n} นับจากวันว่างลง · ต้องไม่เกิน ${ci.lim} วัน${bad?' ⚠ เกินกำหนด':''}</span>`}
+  const V=num(val('v',0)),E=num(val('el',0));if(V!=null&&E!=null){const n=E-V,bad=n>ci.lim;$('#be-el').innerHTML=($('#be-el').textContent?esc($('#be-el').textContent)+'<br>':'')+`<span style="color:${bad?'#d22':'inherit'}">วันที่ ${n} นับจากวันว่างลง · ต้องไม่เกิน ${ci.lim} วัน${bad?' ⚠ เกินกำหนด':''}</span>`}
 }
 
 document.addEventListener('input',e=>{
@@ -236,7 +236,7 @@ function block(mo,gt,c){
   for(let d=1;d<=mo.n;d++){
     const dn=mo.s+d-1,x=LX+(d-1)*CW,wd=D(dn).getUTCDay(),we=wd===0||wd===6,el=dn===c.E;
     const f=el?pal('elec'):we?pal('wknd'):'#fff';
-    [WD[wd],d,dn>=c.V&&dn-c.V<c.lim?dn-c.V+1:'',dn>=c.V&&dn<=c.E+60?Math.abs(dn-c.E):''].forEach((t,i)=>{
+    [WD[wd],d,dn>=c.V&&dn-c.V<=c.lim?dn-c.V:'',dn>=c.V&&dn<=c.E+60?Math.abs(dn-c.E):''].forEach((t,i)=>{
       s+=`<rect x="${x}" y="${gt+i*RH}" width="${CW}" height="${RH}" fill="${i===0&&!el&&!we?pal('head'):f}" stroke="#555" stroke-width=".7"/><text x="${x+CW/2}" y="${gt+i*RH+13}" text-anchor="middle" font-size="10" font-weight="${el||i===0?700:400}" fill="${i===2?pal('cntV'):i===3?pal('cntE'):K}" ${TX}>${t}</text>`});
   }
   c.ranges.forEach(([a,b])=>{const s0=Math.max(a,mo.s),e0=Math.min(b,mo.s+mo.n-1);if(s0<=e0)s+=`<rect x="${LX+(s0-mo.s)*CW}" y="${gt+RH}" width="${(e0-s0+1)*CW}" height="${RH}" fill="none" stroke="${pal('box')}" stroke-width="2.4"/>`});
@@ -625,7 +625,7 @@ function trainSheet(M,i,st){
     const RB=['medium',pal('box')];
     for(let d=1;d<=mo.n;d++){
       const dn=mo.s+d-1,wd=D(dn).getUTCDay(),we=wd===0||wd===6,el=dn===c.E,fill=el?pal('elec'):we?pal('wknd'):'#FFFFFF';
-      const vals=[WD[wd],d,dn>=c.V&&dn-c.V<c.lim?dn-c.V+1:'',dn>=c.V&&dn<=c.E+60?Math.abs(dn-c.E):''];
+      const vals=[WD[wd],d,dn>=c.V&&dn-c.V<=c.lim?dn-c.V:'',dn>=c.V&&dn<=c.E+60?Math.abs(dn-c.E):''];
       vals.forEach((v,k)=>{
         const bd={l:BD1,r:BD1,t:BD1,b:BD1};
         if(k===1){
@@ -695,4 +695,3 @@ if(document.fonts)document.fonts.ready.then(draw);
 </script>
 </body>
 </html>
-
