@@ -300,8 +300,8 @@ function layoutZones(units,H0){
   const grow=(order,H)=>{for(let g=0;g<90;g++){if(attempt(order,H))return true;H[lastFail.cand[0].z]+=16}return false};
   const plans=[];
   for(let t=0;t<700&&plans.length<30;t++){
-    const dir0={};units.forEach(u=>{if(dir0[u.k]===undefined)dir0[u.k]=rnd()<0.5?'R':'L'});
-    const dirAt=(u,ci)=>ci===0?dir0[u.k]:(dir0[u.k]==='R'?'L':'R');
+    const dir0={},dir1={};units.forEach(u=>{if(dir0[u.k]===undefined){dir0[u.k]=rnd()<0.5?'R':'L';dir1[u.k]=rnd()<0.4?dir0[u.k]:(dir0[u.k]==='R'?'L':'R')}});
+    const dirAt=(u,ci)=>ci===0?dir0[u.k]:dir1[u.k];
     let ok=true;const asg={},cf=(r,u)=>r.range&&u.ln>r.xs+CW/2-9&&u.ln<r.xe-CW/2+9,shuf=units.slice();
     for(let i=shuf.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[shuf[i],shuf[j]]=[shuf[j],shuf[i]]}
     shuf.forEach(u=>{
